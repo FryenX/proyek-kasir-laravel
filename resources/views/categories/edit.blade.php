@@ -14,12 +14,15 @@
                     <div class="form-group mb-3">
                         <label for="name">Category Name</label>
                         <input type="text" class="form-control" id="name" name="name"
-                            value="{{ $category->name }}" placeholder="Enter category name" required>
+                            value="{{ $category->name }}" placeholder="Input nama kategori">
+                        @error('name')
+                        <div class="text-danger small">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Update Category</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
                 </div>
             </form>
         </div>

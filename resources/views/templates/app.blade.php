@@ -83,9 +83,11 @@
                 <!-- /.sidebar-menu -->
             </div>
             <div class="p-2" style="position: absolute; bottom: 5px; width: 100%;">
-                <form action="<?= url('/logout') ?>" method="post">
+                <form id="logoutForm" action="<?= url('/logout') ?>" method="post">
                     @csrf
-                    <button type="submit" class="btn btn-danger" style="width: 100%; font-weight: bold;">Log Out</button>
+                    <button type="submit" class="btn btn-danger" style="width: 100%; font-weight: bold;">
+                        Log Out
+                    </button>
                 </form>
             </div>
             <!-- /.sidebar -->
@@ -138,19 +140,41 @@
     <!-- AdminLTE for demo purposes -->
     <script src="<?= url('assets') ?>/dist/js/demo.js"></script>
     <!-- DataTables -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+    <link rel="stylesheet" href="<?= url('assets') ?>/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="<?= url('assets') ?>/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+    <script src="<?= url('assets') ?>/plugins/datatables/jquery.dataTables.js"></script>
+    <script src="<?= url('assets') ?>/plugins/datatables-bs4/js/dataTables.bootstrap4.js"></script>
+    <script src="<?= url('assets') ?>/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="<?= url('assets') ?>/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
     <!-- SweetAlert2 (optional) -->
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="<?= url('assets') ?>/plugins/sweetalert2/sweetalert2.all.js"></script>
     <script>
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#logoutForm').on('submit', function(e) {
+                e.preventDefault(); // stop form from submitting
+
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: "Anda akan keluar dari aplikasi!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Ya, keluar',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $(this).off('submit').submit();
+                    }
+                });
+            });
         });
     </script>
     @stack('scripts')

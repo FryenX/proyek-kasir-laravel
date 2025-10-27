@@ -12,8 +12,11 @@
                 <div class="modal-body">
                     <div class="form-group mb-3">
                         <label for="name">Nama Kategori</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter category name" required>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Input nama kategori">
                     </div>
+                    @error('name')
+                        <div class="text-danger small">{{ $message }}</div>
+                    @enderror
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Batal</button>
