@@ -11,6 +11,14 @@
             </a>
         </li>
         <li class="nav-item">
+            <a href="<?= url('/products') ?>" class="nav-link">
+                <i class="nav-icon fa fa-table"></i>
+                <p>
+                    Products
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
             <a href="<?= url('/categories') ?>" class="nav-link">
                 <i class="nav-icon fa fa-list"></i>
                 <p>

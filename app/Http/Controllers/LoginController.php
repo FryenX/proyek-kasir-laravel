@@ -20,11 +20,12 @@ class LoginController extends Controller
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        $remember = $request->has('remember');
+
+        if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
             return redirect()->intended(route('home.index'));
         }
-
         return back()->withErrors([
             'username' => 'Username atau password salah.',
         ])->onlyInput('username');

@@ -3,6 +3,7 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,4 +22,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/categories/edit', [CategoryController::class, 'edit'])->name('categories.edit');
 
     Route::resource('users', UserController::class);
+    Route::resource('products', ProductController::class);
 });

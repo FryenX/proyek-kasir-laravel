@@ -24,7 +24,7 @@ return new class extends Migration
             $table->decimal('stocks', 10, 2);
             $table->decimal('purchase_price', 17, 2);
             $table->decimal('sell_price', 17, 2);
-            $table->string('image', length: 255);
+            $table->string('image', length: 255)->nullable()->default('null');
             $table->timestamps();
         });
     }
