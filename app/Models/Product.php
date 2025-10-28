@@ -14,7 +14,14 @@ class Product extends Model
     protected $keyType = 'string';
 
     protected $fillable = [
-        'barcode', 'name', 'unit', 'category_id', 'stocks', 'purchase_price', 'sell_price', 'image'
+        'barcode',
+        'name',
+        'unit',
+        'category_id',
+        'stocks',
+        'purchase_price',
+        'sell_price',
+        'image'
     ];
 
     public function category()

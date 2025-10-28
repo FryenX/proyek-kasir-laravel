@@ -3,7 +3,7 @@
         <!-- Add icons to the links using the .nav-icon class
                 with font-awesome or any other icon font library -->
         <li class="nav-item">
-            <a href="<?= url('/') ?>" class="nav-link">
+            <a href="{{ url('/') }}" class="nav-link">
                 <i class="nav-icon fas fa-tachometer-alt"></i>
                 <p>
                     Dashboard
@@ -11,7 +11,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a href="<?= url('/products') ?>" class="nav-link">
+            <a href="{{ url('/products') }}" class="nav-link">
                 <i class="nav-icon fa fa-table"></i>
                 <p>
                     Products
@@ -19,7 +19,23 @@
             </a>
         </li>
         <li class="nav-item">
-            <a href="<?= url('/categories') ?>" class="nav-link">
+            <a href="{{ url('/transactions') }}" class="nav-link">
+                <i class="nav-icon fa fa-table"></i>
+                <p>
+                    Transactions
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('usersales.index') }}" class="nav-link">
+                <i class="nav-icon fa fa-table"></i>
+                <p>
+                    Penjualan Pegawai
+                </p>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ url('/categories') }}" class="nav-link">
                 <i class="nav-icon fa fa-list"></i>
                 <p>
                     Categories
@@ -27,7 +43,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a href="<?= url('/users') ?>" class="nav-link">
+            <a href="{{ url('/users') }}" class="nav-link">
                 <i class="nav-icon fa fa-users"></i>
                 <p>
                     Users

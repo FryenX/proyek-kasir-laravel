@@ -15,13 +15,22 @@
                     <a href="{{ route('products.create') }}" id="addButton" class="btn btn-primary">
                         <i class="fas fa-plus"></i> Tambah Product
                     </a>
+                    <button id="restock-selected" class="btn btn-warning">
+                        <i class="fas fa-boxes"></i> Restock Terpilih
+                    </button>
+                    <button id="delete-selected" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Hapus Terpilih
+                    </button>
                 </div>
             </div>
             <div class="card-body">
                 <table id="products-table" class="table table-bordered table-striped">
                     <thead>
                         <tr>
-                            <th width="5%">No</th>
+                            <th width="5%">
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th>No</th>
                             <th>Barcode</th>
                             <th>Nama</th>
                             <th>Unit</th>
@@ -39,6 +48,21 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="restockLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="restockLabel">Restock Produk Terpilih</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="restock-modal-body">
+                <!-- Content loaded dynamically from restock.blade.php -->
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
@@ -49,6 +73,14 @@
             serverSide: true,
             ajax: "{{ route('products.index') }}",
             columns: [{
+                    data: 'barcode',
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row) {
+                        return `<input type="checkbox" class="row-checkbox" value="${data}">`;
+                    }
+                },
+                {
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
                     orderable: false,
@@ -118,6 +150,53 @@
             }
         });
 
+        // Select/Deselect all checkboxes
+        $('#select-all').on('click', function() {
+            $('.row-checkbox').prop('checked', this.checked);
+        });
+
+        // Delete selected
+        $('#delete-selected').on('click', function() {
+            let selectedIds = [];
+            $('.row-checkbox:checked').each(function() {
+                selectedIds.push($(this).val());
+            });
+
+            if (selectedIds.length === 0) {
+                Swal.fire('Peringatan', 'Silakan pilih produk yang ingin dihapus.', 'warning');
+                return;
+            }
+
+            let token = $('meta[name="csrf-token"]').attr('content');
+
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: "Produk terpilih akan dihapus secara permanen.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/products/delete-selected',
+                        type: 'POST',
+                        data: {
+                            _token: token,
+                            ids: selectedIds
+                        },
+                        success: function() {
+                            table.ajax.reload();
+                            Swal.fire('Berhasil!', 'Produk terpilih telah dihapus.', 'success');
+                        },
+                        error: function() {
+                            Swal.fire('Gagal!', 'Terjadi kesalahan saat menghapus.', 'error');
+                        }
+                    });
+                }
+            });
+        });
+
         // Delete product
         $('#products-table').on('click', '.delete-btn', function(e) {
             e.preventDefault();
@@ -150,6 +229,35 @@
                     });
                 }
             });
+        });
+    });
+
+    $('#restock-selected').on('click', function() {
+        let selectedIds = [];
+        $('.row-checkbox:checked').each(function() {
+            selectedIds.push($(this).val());
+        });
+
+        if (selectedIds.length === 0) {
+            Swal.fire('Peringatan', 'Silakan pilih produk yang ingin direstock.', 'warning');
+            return;
+        }
+
+        $.ajax({
+            url: '/products/restock',
+            type: 'GET',
+            data: {
+                barcode: selectedIds
+            },
+            success: function(response) {
+                $('#restock-modal-body').html(response);
+                $('#viewModal').modal('show');
+                console.log(selectedIds);
+            },
+            error: function() {
+                Swal.fire('Gagal!', 'Tidak dapat memuat data restock.', 'error');
+                console.log(selectedIds);
+            }
         });
     });
 </script>

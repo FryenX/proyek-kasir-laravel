@@ -21,8 +21,8 @@ return new class extends Migration
             $table->decimal('payment_change', 17, 2);
             $table->tinyInteger('payment_method');
             $table->string('payment_type', length: 50);
-            $table->string('va_number', length: 50);
-            $table->string('bank', length: 40);
+            $table->string('va_number', length: 50)->nullable()->default(null);
+            $table->string('bank', length: 40)->nullable()->default(null);
             $table->string('status', length: 40);
             $table->timestamps();
         });
@@ -35,6 +35,8 @@ return new class extends Migration
             $table->decimal('sell_price', 17, 2);
             $table->decimal('qty', 12, 2);
             $table->decimal('sub_total', 17, 2);
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->index(['invoice', 'user_id']);
         });
 
         Schema::create('transactions_detail', function (Blueprint $table) {
